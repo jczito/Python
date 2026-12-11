@@ -1,4 +1,5 @@
 from modelos.avaliacao import Avaliacao
+from modelos.itens.itens_biblioteca import ItemBiblioteca
 
 class Biblioteca:
     bibliotecas = []
@@ -6,6 +7,7 @@ class Biblioteca:
         self.nome = nome
         self._ativo = False
         self._avaliacao = []
+        self._itens = []
         Biblioteca.bibliotecas.append(self)
 
     def __str__(self):
@@ -35,3 +37,17 @@ class Biblioteca:
         soma = sum(avaliacao._nota for avaliacao in self._avaliacao)
         media = round(soma / len(self._avaliacao))
         return media
+
+    def adicionar_item(self, item):
+        if isinstance(item, ItemBiblioteca):
+            self._itens.append(item)
+
+    def exibir_itens(self):
+        print(f"Itens da Biiblioteca {self.nome}\n")
+        for i, item in enumerate(self._itens, start=1):
+            if hasattr(item, "isbn"):
+                msg_livro = f"{i}. (Livro) -> Titulo: {str(item._titulo).ljust(25)} | Autor: {item._autor.ljust(25)} | Preço: {str(item._preco).ljust(25)} | ISBN {str(item.isbn).ljust(25)}\n"
+                print(msg_livro)
+            else:
+                msg_revista = f"{i}. (Revista) -> Titulo: {str(item._titulo).ljust(25)} | Autor: {item._autor.ljust(25)} | Preço: {str(item._preco).ljust(25)} | Edição {str(item.edicao).ljust(25)}\n"
+                print(msg_revista)
